@@ -153,14 +153,18 @@ function renderCourses() {
  app.innerHTML =
  '<header class="top"><div class="headrow"><img class="logo" src="logo.png" alt="">' +
  '<div><h1>קלאסרום קמפוס חמ"ד</h1><div class="sub">בחרו קורס כדי להיכנס</div></div></div></header>' +
- '<div class="wrap"><div id="coursesList" class="muted">טוען קורסים…</div></div>';
+ '<div class="wrap">' +
+ '<div style="text-align:center;margin:0 0 26px;"><img class="hero-illustration" style="max-width:560px;" src="hero.jpg" alt="תלמידים לומדים מרחוק">' +
+ '<p class="hero-caption" style="margin-top:14px;">לומדים רחוק, <span class="accent">עפים רחוק</span></p></div>' +
+ '<div id="coursesList" class="muted" style="text-align:center;">טוען קורסים…</div></div>';
 
  api('courses').then(function (res) {
  const list = document.getElementById('coursesList');
+ if (!list) return;
  if (!res.ok) { list.textContent = res.error || 'שגיאה בטעינת הקורסים'; return; }
  if (!res.courses.length) { list.textContent = 'לא נמצאו קורסים.'; return; }
 
- list.className = 'courses-grid'; list.innerHTML = '';
+ list.className = 'courses-grid'; list.removeAttribute('style'); list.innerHTML = '';
  res.courses.forEach(function (c, i) {
  const div = document.createElement('div');
  div.className = 'card course-card';
@@ -174,6 +178,11 @@ function renderCourses() {
  });
  list.appendChild(div);
  });
+ }).catch(function () {
+ const list = document.getElementById('coursesList');
+ if (!list) return;
+ list.innerHTML = 'לא הצלחנו לטעון את הקורסים. <button class="btn" id="coursesRetry" type="button">לנסות שוב</button>';
+ document.getElementById('coursesRetry').addEventListener('click', renderCourses);
  });
 }
 
