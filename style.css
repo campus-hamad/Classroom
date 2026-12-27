@@ -72,7 +72,7 @@ header.top .sub{font-size:13px; opacity:.92; margin-top:2px; font-weight:400;}
   box-shadow:0 10px 26px rgba(10,40,100,.08); border:1px solid rgba(10,40,100,.04);
 }
 
-input[type=text], input[type=password], input[type=email], input[type=url], textarea, select{
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=date], textarea, select{
   width:100%; padding:12px 14px; border-radius:14px; border:2px solid #E4ECFB;
   font-size:15px; font-family:inherit; font-weight:400; background:#FBFCFF; color:var(--text);
   transition:border-color .15s;
@@ -247,3 +247,18 @@ button.course-card{font-family:inherit;width:100%}
 .content-item a.btn{white-space:nowrap}
 .or{color:#5A678A;font-size:14px;margin:-4px 0 10px}
 .arow .save-msg:empty{display:none}.arow .save-msg{margin:0}
+
+/* שיעורים לפי תאריך */
+.lesson{border-top:1px solid #E1E8F5;padding:14px 0}.lesson:first-of-type{border-top:0}
+.card.next{border-color:#FFB81C}
+.lhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:16px;color:#1B2547}.lhead b{color:#001670}
+.tag{font-style:normal;font-size:13px;font-weight:700;border-radius:20px;padding:2px 12px}.tag.off{background:#FFE3DC;color:#A32A12}
+.lesson.off .lhead b{text-decoration:line-through;opacity:.65}
+.lesson .content-item{margin-top:10px}
+.lbtn{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;background:none;border:0;padding:6px 0;font-family:inherit;text-align:right;cursor:pointer;min-height:44px}
+.lnote{font-size:14px;color:#5A678A}.lbtn::after{content:'+';font-size:24px;font-weight:700;color:#0A5FC4;line-height:1}.lbtn[aria-expanded=true]::after{content:'\2212'}.lnote{margin-inline-start:auto}
+.leditor{padding:12px 0 4px}.leditor .inline input[type=text]{flex:1;max-width:none;min-width:150px}
+.inner{background:#F3F7FE;border-radius:16px;padding:18px;margin:16px 0}
+.chk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-weight:600;color:#001670;cursor:pointer}.chk input{width:20px;height:20px}.chk span{font-weight:400;color:#5A678A}
+.more summary{font-weight:700;color:#001670;font-size:17px;cursor:pointer;padding:6px 0}
+summary:focus-visible,.lbtn:focus-visible{outline:3px solid #FFC23D;outline-offset:3px}
