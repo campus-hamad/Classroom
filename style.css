@@ -72,7 +72,7 @@ header.top .sub{font-size:13px; opacity:.92; margin-top:2px; font-weight:400;}
   box-shadow:0 10px 26px rgba(10,40,100,.08); border:1px solid rgba(10,40,100,.04);
 }
 
-input[type=text], input[type=password], textarea, select{
+input[type=text], input[type=password], input[type=email], input[type=url], textarea, select{
   width:100%; padding:12px 14px; border-radius:14px; border:2px solid #E4ECFB;
   font-size:15px; font-family:inherit; font-weight:400; background:#FBFCFF; color:var(--text);
   transition:border-color .15s;
@@ -141,4 +141,109 @@ details[open] summary::before{content:"➖ "; }
 
 .demo-banner{background:linear-gradient(90deg,#FFE9B8,#FFD88A); color:#6B4600; text-align:center; padding:9px 12px; font-size:13px; font-weight:600;}
 
+
+/* ===== עיצוב כחול נאון (24.12.2026) ===== */
+.blob,header.top::before,header.top::after{display:none!important}
+.wrap{max-width:1080px;padding:32px 24px 56px}
+.courses-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.course-card,.course-card:nth-child(n){border-top:0;transition:transform .15s,border-color .15s,background .15s}
+.course-card:hover{transform:translateY(-3px)}
+.course-card .name{font-size:18px;text-wrap:balance}
+.course-card .meta{font-size:14px}
+.badge{margin:0;font-size:13px}
+header.top{box-shadow:none;padding:16px 24px}
+header.top .headrow{max-width:1032px;margin:0 auto}
+.hero-caption .accent{display:block}
+@media(max-width:700px){.courses-grid{grid-template-columns:1fr 1fr;gap:12px}.course-card{padding:14px 10px}.course-card .name{font-size:15px}}
+body{background:#fff;color:#1B2547}
+header.top{background:#fff;border-bottom:1px solid #E3E8F2}
+header.top h1{color:#001670}header.top .sub{color:#5A678A;opacity:1}
+header.top img.logo{box-shadow:none;padding:0;border-radius:0}
+.hero-caption{color:#001670}.hero-caption .accent{color:#7A3BE0}
+.hero-illustration{box-shadow:none;border-radius:20px}
+.course-card,.course-card:nth-child(n){--c:#0A5FC4;--i:#fff;aspect-ratio:auto;min-width:0;align-items:stretch;text-align:right;justify-content:flex-start;gap:6px;background:#fff;border:1px solid #DFE5F1;border-radius:20px;box-shadow:none;padding:0 0 18px;overflow:hidden}
+.course-card:nth-child(5n+2){--c:#FFB81C;--i:#001670}
+.course-card:nth-child(5n+3){--c:#7A3BE0}
+.course-card:nth-child(5n+4){--c:#19B9DC;--i:#001670}
+.course-card:nth-child(5n+5){--c:#FF7A21;--i:#001670}
+.course-card:hover{border-color:var(--c)}
+.course-card .icon-wrap{width:100%;height:112px;background:var(--c);display:grid;place-items:center;margin-bottom:8px}
+.course-card .icon-wrap svg{width:60px;height:60px}
+.course-card .name{color:#001670;padding:0 18px}.course-card .meta{color:#5A678A;padding:0 18px}
+.course-card .badges{margin-top:auto;padding:10px 18px 0;gap:12px;justify-content:flex-start}
+.badge,.badge.orange{background:none;padding:0;color:#1B2547;font-weight:500;font-size:14px}.badge.orange{color:#001670;font-weight:800}
+@media(max-width:700px){.course-card .icon-wrap{height:84px}.course-card .name,.course-card .meta{padding:0 12px}.course-card .badges{padding:8px 12px 0}}
+.course-card,.course-card:nth-child(n){--c:#CFE4FF}
+.course-card:nth-child(5n+2){--c:#FFE7A8}
+.course-card:nth-child(5n+3){--c:#E2D3FF}
+.course-card:nth-child(5n+4){--c:#BDEEF8}
+.course-card:nth-child(5n+5){--c:#FFD3B5}
+.course-card .icon-wrap{height:128px}
+.course-card .icon-wrap svg{width:84px;height:84px}
+@media(max-width:700px){.course-card .icon-wrap{height:96px}.course-card .icon-wrap svg{width:66px;height:66px}}
+body{background:radial-gradient(900px 620px at 22% 240px,#1470FF 0%,rgba(20,112,255,0) 70%),radial-gradient(800px 700px at 95% 900px,#4A2BE8 0%,rgba(74,43,232,0) 70%),#0726B8}
+header.top{background:#001670;border-bottom:2px solid #35D6FF;box-shadow:0 0 24px rgba(53,214,255,.55)}
+header.top h1{color:#fff}header.top .sub{color:#CFE4FF}
+header.top img.logo{background:#fff;border-radius:14px;padding:4px}
+.hero-caption{color:#fff}.hero-caption .accent{color:#FFC23D}
+.hero-illustration{border:2px solid #35D6FF;box-shadow:0 0 36px rgba(53,214,255,.6)}
+.course-card,.course-card:nth-child(n){border:2px solid #35D6FF;box-shadow:0 0 18px rgba(53,214,255,.45)}
+.course-card:hover{border-color:#fff;box-shadow:0 0 34px rgba(53,214,255,.9)}
+
+/* דפים פנימיים */
+.wrap:not(.wide){max-width:860px}
+header.top>*{max-width:1032px;margin-inline:auto!important}
+header.top .back-link{display:flex}
+#coursesList.muted{color:#fff;font-size:17px}
+.tabs button.active{background:#FFB81C;color:#001670;box-shadow:0 0 18px rgba(255,184,28,.5)}
+.login-card .tabs button:not(.active){background:#E8F1FF}
+.login-card,.wrap>.card{border:2px solid #35D6FF;box-shadow:0 0 22px rgba(53,214,255,.4)}
+.muted,.login-card p,.student-row .school,.content-item .date{color:#5A678A}
+.card .badge.good{background:#E3F8ED;color:#14703F;padding:4px 13px}
+.top-controls>div{flex:1 1 100%}
+#viewerBox .field{flex:1 1 100%}
+a.btn{text-decoration:none}
+.btn:focus-visible,.tabs button:focus-visible,a:focus-visible{outline:3px solid #FFC23D;outline-offset:3px}
+@media(max-width:700px){.row-grid{grid-template-columns:1fr}.wrap{padding:22px 16px 40px}}
+
+/* עמוד שער */
+.gateway{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:48px}
+.gateway-logo{width:120px;height:120px;background:#fff;border-radius:26px;padding:8px;display:block;box-shadow:0 0 26px rgba(53,214,255,.6)}
+.gateway h1{color:#fff;font-size:clamp(40px,5.4vw,68px);line-height:1.08;font-weight:800;margin:28px 0 32px}
+.gateway h1 span{display:block;color:#FFC23D}
+.gateway-btn{font-size:20px;padding:16px 38px}
+.gateway-img{width:100%;height:auto;border-radius:24px;border:2px solid #35D6FF;box-shadow:0 0 48px rgba(53,214,255,.65)}
+@media(max-width:800px){.gateway{grid-template-columns:1fr;gap:28px;align-content:center;text-align:center;padding:24px 18px}.gateway-logo{margin:0 auto;width:92px;height:92px}.gateway h1{margin:18px 0 22px}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button.course-card{font-family:inherit;width:100%}
+.course-card .name,.course-card .meta{display:block}
+.entries{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.entries .gateway-btn{padding:16px 28px}
+.btn.ghost{background:none;border:2px solid #7FDFFF;color:#fff;box-shadow:none}
+.htext{flex:1;min-width:0}
+.linkbtn{width:100%;text-align:right;justify-content:flex-start;background:none;border:0;font-family:inherit;cursor:pointer;padding:4px 0}
+.full{width:100%;justify-content:center}
+.login-card{text-align:right}.login-card h2,.login-card p{text-align:center}
+.fill{display:block;margin:4px auto 0;background:none;border:0;color:#0A5FC4;font:500 14px Heebo,sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+.zoom{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-weight:700;color:#001670}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.inline input{max-width:200px}
+.ch{display:block;color:#001670;font-size:17px;margin-bottom:12px}
+.student-row .name{margin-bottom:8px}.student-row .inline{margin-top:8px}
+.alist{padding:6px 20px}
+.arow{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid #E1E8F5}.arow:last-child{border:0}
+.amain{flex:1;min-width:0}.amain .name{font-weight:700;color:#001670;font-size:16px}.arow .date{font-size:14px;color:#5A678A}
+.arow.off .amain{opacity:.5}
+.afield{width:130px}.afield.wide2{width:240px}.afield input{padding:8px 12px}.code{font-size:18px;color:#001670}
+@media(max-width:800px){.entries{justify-content:center}.arow{flex-wrap:wrap}.amain{flex:1 1 100%}.afield{flex:1 1 130px}.afield.wide2{flex:1 1 100%}}
+.wrench{position:fixed;bottom:16px;left:16px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:#fff;opacity:.45;cursor:pointer}
+.wrench:hover,.wrench:focus-visible{opacity:1}
+.wrench:focus-visible{outline:3px solid #FFC23D}
+.tracks{max-width:420px;margin:0 auto 14px}.slots{max-width:680px;margin:0 auto 30px;gap:8px}.slots button{min-width:0;padding:10px 8px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid #7FDFFF;box-shadow:none;font-weight:700}.slots button.active{background:#fff;color:#001670;border-color:#fff;box-shadow:none}.slots button span{font-weight:400;white-space:nowrap}@media(max-width:700px){.slots{display:grid;grid-template-columns:1fr 1fr}}.tracks button{font-size:18px;font-weight:700}
+.slot{margin-bottom:36px}.slot h2{color:#fff;font-size:24px;font-weight:800;margin:0 0 14px}.slot h2 span{color:#FFC23D;margin-inline-start:8px}
+.slot .card.alist{margin:0;border:2px solid #35D6FF}
+
+.busy{color:#fff;text-align:center;padding:60px 20px;font-size:18px}.busy .btn{margin-top:14px}
+.content-item a.btn{white-space:nowrap}
+.or{color:#5A678A;font-size:14px;margin:-4px 0 10px}
+.arow .save-msg:empty{display:none}.arow .save-msg{margin:0}
