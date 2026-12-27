@@ -281,3 +281,14 @@ button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-bet
 .tpl:has(:checked){border-color:#FF9500;background:#FFF6E3}.tpl:has(:focus-visible){outline:3px solid #0A5FC4;outline-offset:2px}
 .tplbig{margin-top:14px}.tplbig p{margin:0 0 8px;font-weight:600;color:#001670}.tplbig img{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;box-shadow:0 0 0 1px #C9D8F6}
 @media(max-width:600px){.tpls{grid-template-columns:repeat(2,1fr)}}
+
+/* בחירת צבעים למצגת */
+.pals{border:0;padding:0;margin:0 0 14px;min-width:0}.pals legend{font-weight:700;color:#0A5FC4;padding:0;margin-bottom:8px;font-size:.9rem}
+.palrow{display:flex;flex-wrap:wrap;gap:8px}
+.pal{position:relative;margin:0;padding:6px 8px;border:3px solid transparent;border-radius:14px;cursor:pointer;text-align:center;color:#001670;min-width:66px}
+.pal input{position:absolute;opacity:0;width:1px;height:1px}.pal i{display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;box-shadow:0 0 0 1px #9DB2DC}.pal b{font-size:.9rem}
+.pal:has(:checked){border-color:#FF9500;background:#FFF6E3}.pal:has(:focus-visible){outline:3px solid #0A5FC4;outline-offset:2px}
+.palnote{margin:10px 0 8px;font-weight:600;color:#001670}
+.coverbox{max-width:560px;container-type:inline-size}
+.cover{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:7cqw 5cqw;border-bottom:1.7cqw solid;border-radius:12px;box-shadow:0 0 0 1px #C9D8F6;overflow:hidden}
+.cover span{font-size:4.2cqw;font-weight:700}.cover strong{line-height:1.2;overflow-wrap:anywhere}.cover em{font-style:normal;font-size:3.4cqw}
