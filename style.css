@@ -272,3 +272,12 @@ summary:focus-visible,.lbtn:focus-visible{outline:3px solid #FFC23D;outline-offs
 /* קלאסרום המורים */
 button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-family:inherit;text-align:right;cursor:pointer;background:#FFF1CC;border:2px solid #FFB81C!important;box-shadow:0 0 22px rgba(255,184,28,.4)!important;margin:8px 0 26px;padding:20px 24px}
 .teamcard b{display:block;color:#001670;font-size:20px}.teamcard .date{color:#4A5578}
+
+/* בחירת סגנון למצגת */
+#dtw{border:0;padding:0;margin:0 0 14px;min-width:0}#dtw legend{font-weight:700;color:#0A5FC4;padding:0;margin-bottom:8px;font-size:.9rem}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpl{position:relative;display:block;margin:0;padding:6px;border:3px solid #DCE6FB;border-radius:16px;background:#fff;cursor:pointer;text-align:center;color:#001670}
+.tpl input{position:absolute;opacity:0;width:1px;height:1px}.tpl img{display:block;width:100%;height:auto;border-radius:9px}.tpl b{display:block;padding:6px 0 2px;font-size:.95rem}
+.tpl:has(:checked){border-color:#FF9500;background:#FFF6E3}.tpl:has(:focus-visible){outline:3px solid #0A5FC4;outline-offset:2px}
+.tplbig{margin-top:14px}.tplbig p{margin:0 0 8px;font-weight:600;color:#001670}.tplbig img{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;box-shadow:0 0 0 1px #C9D8F6}
+@media(max-width:600px){.tpls{grid-template-columns:repeat(2,1fr)}}
