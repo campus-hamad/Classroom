@@ -289,6 +289,23 @@ button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-bet
 .pal input{position:absolute;opacity:0;width:1px;height:1px}.pal i{display:block;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;box-shadow:0 0 0 1px #9DB2DC}.pal b{font-size:.9rem}
 .pal:has(:checked){border-color:#FF9500;background:#FFF6E3}.pal:has(:focus-visible){outline:3px solid #0A5FC4;outline-offset:2px}
 .palnote{margin:10px 0 8px;font-weight:600;color:#001670}
-.coverbox{max-width:560px;container-type:inline-size}
-.cover{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:7cqw 5cqw;border-bottom:1.7cqw solid;border-radius:12px;box-shadow:0 0 0 1px #C9D8F6;overflow:hidden}
-.cover span{font-size:4.2cqw;font-weight:700}.cover strong{line-height:1.2;overflow-wrap:anywhere}.cover em{font-style:normal;font-size:3.4cqw}
+.negrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.negrow label{position:relative;margin:0;cursor:pointer}.negrow input{position:absolute;opacity:0;width:1px;height:1px}
+.negrow span{display:block;padding:8px 18px;border-radius:30px;border:2px solid #C9D8F6;background:#fff;color:#001670;font-weight:700;font-size:.95rem}.negrow label+label span{background:#001670;color:#fff}
+.negrow :checked+span{border-color:#FF9500;box-shadow:0 0 0 2px #FF9500}.negrow :focus-visible+span{outline:3px solid #0A5FC4;outline-offset:4px}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.coverbox{container-type:inline-size;min-width:0}
+.cover,.work{position:relative;aspect-ratio:16/9;border-radius:12px;box-shadow:0 0 0 1px #C9D8F6;overflow:hidden}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:7cqw 5cqw 10cqw}
+.cover span{font-size:4.2cqw;font-weight:700}.cover strong{line-height:1.2;overflow-wrap:anywhere}.cover em{font-style:normal;font-size:3.4cqw}.cover i{position:absolute;bottom:0;left:0;right:0;height:3cqw}
+.work b{display:block;padding:2.6cqw 5cqw;font-size:4cqw;line-height:1}.work u{display:block;margin:2.8cqw 3.9cqw;height:41cqw}
+@media(max-width:600px){.mini{grid-template-columns:1fr}}
+
+/* הוספת דף למצגת קיימת */
+.addp{flex:1 1 100%;width:100%}.addp summary{font-weight:700;color:#0A5FC4;cursor:pointer;padding:8px 0}.addp .plain{border:0;padding:0;min-width:0}.addp legend{font-weight:700;color:#0A5FC4;padding:0;margin-bottom:8px;font-size:.9rem}
+.addp label.field{display:block}.addp label.field input,.addp label.field select{display:block;margin-top:6px}
+.addp input[type=number]{width:100%;max-width:260px;padding:12px 14px;border:2px solid #E1E9FB;border-radius:14px;background:#FBFCFF;color:#2B3A5C;font:inherit}
+
+/* סגנון הייטק */
+.cover s,.work s{display:none}.tech s{display:block;position:absolute;left:3.9cqw;width:7.4cqw;height:1.7cqw;background:radial-gradient(circle at 12% 50%,var(--n) .8cqw,transparent .85cqw),radial-gradient(circle at 50% 50%,var(--n) .8cqw,transparent .85cqw),radial-gradient(circle at 88% 50%,var(--w,var(--n)) .8cqw,transparent .85cqw)}
+.cover.tech{padding-top:10cqw}.cover.tech s{top:3.3cqw}.cover.tech::before{content:"";position:absolute;top:7.8cqw;left:0;right:0;border-top:1px solid var(--n)}.cover.tech::after{content:"</>";direction:ltr;position:absolute;top:1.8cqw;right:5cqw;color:var(--n);font-weight:700;font-size:3cqw}
+.work.tech s{top:3.7cqw}
