@@ -121,7 +121,7 @@ function coursePage(){
  const staff=who.role!=='student',c=course;
  show(header(c.course,info(c),backText())+'<div class="wrap"><div class="card zoom"><span>שלום '+esc(who.name)+'</span>'+(safe(data.zoom)?'<a class="btn" href="'+esc(data.zoom)+'" target="_blank" rel="noopener">כניסה לשיעור</a>':'<span class="date">הקישור לשיעור עוד לא הוזן</span>')+'</div>'
  +(staff?'<div class="card"><label for="cpw">ססמת הכניסה של התלמידים לקורס הזה</label><div class="inline"><input id="cpw" type="text" autocomplete="off" value="'+esc(data.pw)+'"><button class="btn small" id="savepw">שמירה</button><button class="btn secondary small" id="share">העתקת קישור לתלמידים</button></div><div class="save-msg" id="pwmsg" role="status">'+(data.pw?'':'כדי שתלמידים יוכלו להיכנס צריך לקבוע ססמה')+'</div></div>':'')
- +tabs([['content','שיעורים'],['subs',staff?'הגשות':'הגשת עבודה'],['marks',staff?'מעקב והערכה':'ההערכה שלי']],tab)+'<div id="pane"></div></div>');
+ +tabs([['content','שיעורים'],['subs',staff?'הגשות':'הגשת עבודה'],['marks',staff?'מעקב והערכה':'ההערכה שלי']].filter(t=>t[0]!=='marks'||data.marksOn),tab)+'<div id="pane"></div></div>');
  wire(goBack);
  if(staff){
   $('#savepw').onclick=e=>press(e.target,'שומר…',async()=>{const r=await api('setpw',Object.assign({newPw:$('#cpw').value},keyOf(c)));if(r.ok)data.pw=r.pw;say($('#pwmsg'),r.ok,r.ok?'נשמר. זו הססמה שנותנים לתלמידים.':r.error);});
