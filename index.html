@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קלאסרום קמפוס חמ"ד</title><link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6"></head><body><div id="app"></div><script>
+<link rel="stylesheet" href="style.css?v=7"></head><body><div id="app"></div><script>
 const CL_TOPIC_ICONS = {
 thinking: '<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M24 5 C15 5 9 12 9 20 C9 26 13 29 16 34 H32 C35 29 39 26 39 20 C39 12 33 5 24 5 Z" fill="#FFCF4D" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 38 H31 M20 43 H28" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 34 V23 M19 18 L24 23 L29 18" fill="none" stroke="#7A3BE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 science: '<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M19 6 V19 L8 38 C7 41 8 43 11 43 H37 C40 43 41 41 40 38 L29 19 V6 Z" fill="#ffffff" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 30 H34 L39 39 C39 41 38 42 36 42 H12 C10 42 9 41 9 39 Z" fill="#2FAE6B"/><path d="M19 6 V19 L8 38 C7 41 8 43 11 43 H37 C40 43 41 41 40 38 L29 19 V6" fill="none" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 6 H32" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="36" r="2.2" fill="#ffffff"/><circle cx="28" cy="34" r="1.8" fill="#FFCF4D"/></svg>',
@@ -40,6 +40,7 @@ const safe=u=>/^https?:\/\//i.test(u||'')?u:'';
 const $=s=>document.querySelector(s);
 const NET='אין תקשורת עם השרת. בדקו את החיבור לאינטרנט ונסו שוב.';
 /* ===== תקשורת ===== */
+let teamC=null;       // הקלאסרום של המורים
 let who=null;          // פרטי הכניסה: {role, cred, name}
 let course=null,data=null,list=null,mine=null,adm=null,tab='content',adminTab='courses',turn=0;
 const store={get(){try{return JSON.parse(sessionStorage.getItem('cl2'))}catch(e){return null}},set(v){try{v?sessionStorage.setItem('cl2',JSON.stringify(v)):sessionStorage.removeItem('cl2')}catch(e){}}};
@@ -55,7 +56,7 @@ function show(html){turn++;app.innerHTML=html;window.scrollTo(0,0);return turn;}
 function header(title,sub,back){return '<header class="top">'+(back?'<button class="back-link linkbtn" data-back>→ '+esc(back)+'</button>':'')+'<div class="headrow"><img class="logo" src="logo.png" alt=""><div class="htext"><h1>'+esc(title)+'</h1><div class="sub">'+esc(sub)+'</div></div><button class="btn secondary small" data-out>'+(who?'יציאה':'לשער')+'</button></div></header>';}
 function wire(back){const b=$('[data-back]');if(b)b.onclick=back;const o=$('[data-out]');if(o)o.onclick=gateway;}
 const HOME='קלאסרום קמפוס חמ"ד';
-const info=c=>c.teacher+' · '+c.track+' · שעה '+c.slot;
+const info=c=>c.team?c.teacher:c.teacher+' · '+c.track+' · שעה '+c.slot;
 function busy(t,s,text,back,on){const n=show(header(t,s,back)+'<div class="busy" role="status">'+text+'</div>');wire(on);return n;}
 function fail(msg,again){const b=$('.busy');if(!b)return;b.innerHTML=esc(msg)+'<br><button class="btn">לנסות שוב</button>';b.querySelector('button').onclick=again;}
 function say(el,ok,t){if(!el)return;el.className='save-msg '+(ok?'ok':'err');el.textContent=t;}
@@ -81,12 +82,14 @@ function bySlot(list,draw){const l=list.filter(c=>c.track===track);return SLOTS.
 
 function cards(l,plain){return '<div class="courses-grid">'+l.map(c=>{const i=cur.indexOf(c);return '<button class="card course-card" data-c="'+i+'" style="--c:'+TINTS[i%5]+'"><span class="icon-wrap">'+clCourseIconSVG(c.course)+'</span><span class="name">'+esc(c.course)+'</span><span class="meta">'+esc(c.teacher)+'</span>'+(plain?'':'<span class="badges"><span class="badge">'+esc(c.track)+'</span><span class="badge orange">'+esc(c.slot)+'</span></span>')+'</button>';}).join('')+'</div>';}
 let cur=[];
+const teamCard=()=>teamC?'<button class="card teamcard" data-team><span><b>'+esc(teamC.course)+'</b><span class="date">מפגשים, חומרים ומצגות עם '+esc(teamC.teacher)+'</span></span><span class="btn">כניסה</span></button>':'';
+const wireTeam=()=>{const b=$('[data-team]');if(b)b.onclick=()=>{course=teamC;tab='content';openCourse();};};
 async function grid(){
  const t=who&&who.role==='teacher';
  if(!t){who=null;store.set(null);if(!list){const n=busy(HOME,'בחרו קורס כדי להיכנס','טוען קורסים…');const r=await loadList();if(n!==turn)return;if(!r.ok)return fail(r.error,grid);}}
  cur=t?mine:list;
- show(header(t?'הקורסים שלי':HOME,t?'שלום '+who.name:'בחרו קורס כדי להיכנס')+'<div class="wrap wide">'+(t?(cur.length?cards(cur):'<div class="busy">עדיין אין קורסים שמשויכים אליך</div>'):trackTabs(cur)+bySlot(cur,x=>cards(x,1)))+'</div>');
- wire();if(!t){wireTracks(grid);wireSlots(grid);}
+ show(header(t?'הקורסים שלי':HOME,t?'שלום '+who.name:'בחרו קורס כדי להיכנס')+'<div class="wrap wide">'+(t?(cur.length?cards(cur):'<div class="busy">עדיין אין קורסים שמשויכים אליך</div>')+teamCard():trackTabs(cur)+bySlot(cur,x=>cards(x,1)))+'</div>');
+ wire();if(t)wireTeam();if(!t){wireTracks(grid);wireSlots(grid);}
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{course=cur[+b.dataset.c];tab='content';t?openCourse():studentLogin();});}
 /* ===== כניסות ===== */
 const field=(id,label,type,extra)=>'<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" '+(extra||'')+'></div>';
@@ -103,7 +106,7 @@ function pickName(pw,names){
  fields:'<div class="field"><label for="who">השם שלי</label><select id="who"><option value="">בחרו שם…</option>'+names.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></div>',
  async go(){const s=$('#who').value;if(!s)return 'צריך לבחור שם';who={role:'student',name:s,cred:{pw:pw,student:s}};tab='content';openCourse();}});}
 function teacherLogin(){loginCard({title:HOME,sub:'כניסת מורים',h:'כניסת מורה',p:'את הקוד האישי מקבלים מהנהלת הקמפוס',fields:field('em','אימייל','email','dir="ltr" autocomplete="username"')+field('code','קוד אישי','password','inputmode="numeric" autocomplete="current-password"'),
- async go(){const c={email:$('#em').value.trim(),code:$('#code').value.trim()};if(!c.email||!c.code)return 'צריך למלא מייל וקוד';const r=await api('teacher',c);if(!r.ok)return r.error;who={role:'teacher',name:r.name,cred:c};mine=r.courses;store.set({who:who});grid();}});}
+ async go(){const c={email:$('#em').value.trim(),code:$('#code').value.trim()};if(!c.email||!c.code)return 'צריך למלא מייל וקוד';const r=await api('teacher',c);if(!r.ok)return r.error;who={role:'teacher',name:r.name,cred:c};mine=r.courses;teamC=r.team;store.set({who:who});grid();}});}
 function adminLogin(){loginCard({title:HOME,sub:'כניסת מנהל',h:'כניסת מנהל',p:'גישה לכל הקורסים והמורים',fields:field('pw','ססמת מנהל','password','autocomplete="current-password"'),
  async go(){const c={adminPw:$('#pw').value};if(!c.adminPw)return 'צריך להקליד ססמה';const r=await api('admin',c);if(!r.ok)return r.error;who={role:'admin',name:'הנהלת הקמפוס',cred:c};adm=r;store.set({who:who});adminTab='courses';admin();}});}
 /* ===== דף קורס ===== */
@@ -118,12 +121,13 @@ async function openCourse(){
  data=r;store.set({who:who,course:course});coursePage();}
 async function refresh(){const c=course,n=turn,r=await api('open',keyOf(c));if(n!==turn)return;if(r.ok){data=r;pane();}else kicked(r);}
 function coursePage(){
- const staff=who.role!=='student',c=course;
+ const staff=data.role!=='student',c=course;
  show(header(c.course,info(c),backText())+'<div class="wrap"><div class="card zoom"><span>שלום '+esc(who.name)+'</span>'+(safe(data.zoom)?'<a class="btn" href="'+esc(data.zoom)+'" target="_blank" rel="noopener">כניסה לשיעור</a>':'<span class="date">הקישור לשיעור עוד לא הוזן</span>')+'</div>'
- +(staff?'<div class="card"><label for="cpw">ססמת הכניסה של התלמידים לקורס הזה</label><div class="inline"><input id="cpw" type="text" autocomplete="off" value="'+esc(data.pw)+'"><button class="btn small" id="savepw">שמירה</button><button class="btn secondary small" id="share">העתקת קישור לתלמידים</button></div><div class="save-msg" id="pwmsg" role="status">'+(data.pw?'':'כדי שתלמידים יוכלו להיכנס צריך לקבוע ססמה')+'</div></div>':'')
+ +(staff&&data.team?'<div class="card"><label for="tl">קישור קבוע למפגשים (זום)</label><div class="inline"><input id="tl" type="url" dir="ltr" placeholder="https://" value="'+esc(data.zoom)+'"><button class="btn small" id="savel">שמירה</button></div><div class="save-msg" role="status"></div></div>':staff?'<div class="card"><label for="cpw">ססמת הכניסה של התלמידים לקורס הזה</label><div class="inline"><input id="cpw" type="text" autocomplete="off" value="'+esc(data.pw)+'"><button class="btn small" id="savepw">שמירה</button><button class="btn secondary small" id="share">העתקת קישור לתלמידים</button></div><div class="save-msg" id="pwmsg" role="status">'+(data.pw?'':'כדי שתלמידים יוכלו להיכנס צריך לקבוע ססמה')+'</div></div>':'')
  +tabs([['content','שיעורים'],['subs',staff?'הגשות':'הגשת עבודה'],['marks',staff?'מעקב והערכה':'ההערכה שלי']].filter(t=>t[0]!=='marks'||data.marksOn),tab)+'<div id="pane"></div></div>');
  wire(goBack);
- if(staff){
+ if(staff&&data.team)$('#savel').onclick=e=>press(e.target,'שומר…',async()=>{const r=await api('setlink',Object.assign({link:$('#tl').value},keyOf(c)));if(r.ok)data.zoom=r.link;say($('#savel').closest('.card').querySelector('.save-msg'),r.ok,r.ok?'נשמר. המורים יראו כפתור "כניסה לשיעור".':r.error);});
+ else if(staff){
   $('#savepw').onclick=e=>press(e.target,'שומר…',async()=>{const r=await api('setpw',Object.assign({newPw:$('#cpw').value},keyOf(c)));if(r.ok)data.pw=r.pw;say($('#pwmsg'),r.ok,r.ok?'נשמר. זו הססמה שנותנים לתלמידים.':r.error);});
   $('#share').onclick=async()=>{if(!data.pw)return say($('#pwmsg'),0,'קודם צריך לקבוע ססמה');const l=location.origin+location.pathname+'#c='+encodeURIComponent(JSON.stringify([c.course,c.track,c.slot]))+'&p='+encodeURIComponent(data.pw);try{await navigator.clipboard.writeText(l);say($('#pwmsg'),1,'הקישור הועתק. הוא כולל את הססמה, אז שולחים אותו רק לתלמידי הקורס.');}catch(e){prompt('העתיקו את הקישור:',l);}};}
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('active',x===b));pane();});
@@ -174,25 +178,26 @@ function staffLessons(p){
   const er=e.querySelector('#early');if(er)er.onchange=async()=>{er.disabled=true;const r=await api('lesson',Object.assign({date:L.date,early:er.checked},keyOf(course)));if(r.ok)await refresh();else{er.disabled=false;er.checked=!er.checked;kicked(r)||say(m,0,r.error);}};
   const d=e.querySelector('[data-dell]');if(d)d.onclick=()=>act(d,'dellesson',{date:L.date},m);}
  if(L&&$('#ndk')){const f=$('#ndk'),dm=f.querySelector('.save-msg'),k=$('#dk');
-  k.onchange=()=>{$('#dgw').hidden=k.value!=='group';};
-  f.onsubmit=async x=>{x.preventDefault();const t=$('#dt').value.trim(),n=turn;if(!t)return say(dm,0,'צריך לתת שם למצגת');say(dm,1,'יוצרים את המצגת. זה יכול לקחת עד חצי דקה.');
-   const r=await press(f.querySelector('[type=submit]'),'יוצר…',()=>api('newdeck',Object.assign({lesson:L.date,title:t,kind:k.value,groups:$('#dg').value,open:$('#do').checked},keyOf(course))));
+  k.onchange=()=>{$('#dgw').hidden=k.value!=='group';$('#dtw').hidden=k.value==='blank';};
+  f.onsubmit=async x=>{x.preventDefault();const t=$('#dt').value.trim(),n=turn;if(!t)return say(dm,0,'צריך לתת שם למצגת');say(dm,1,'יוצרים את המצגת. זה יכול לקחת עד דקה, לא לסגור את הדף.');
+   const r=await press(f.querySelector('[type=submit]'),'יוצר…',()=>api('newdeck',Object.assign({lesson:L.date,title:t,kind:k.value,tpl:$('#dp').value,groups:$('#dg').value,open:$('#do').checked},keyOf(course))));
    if(n!==turn)return;if(r.ok)await refresh();else kicked(r)||say(dm,0,r.error);};
   p.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>act(b,'deck',{id:b.dataset.id,state:b.dataset.ds},dm));
   p.querySelectorAll('[data-dx]').forEach(b=>b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='בטוח? למחוק';return;}act(b,'deldeck',{id:b.dataset.dx},dm);});}
  p.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='בטוח? להסיר';return;}act(b,'remove',{id:b.dataset.del});});
  if($('#up'))onUpload('upload','נוסף בהצלחה',L?{lesson:L.date}:{});
  $('#addl').onsubmit=async x=>{x.preventDefault();const d=$('#nd').value,m=x.target.querySelector('.save-msg');if(!d)return say(m,0,'צריך לבחור תאריך');const was=openL;openL=d;if(!await act(x.target.querySelector('button'),'addlesson',{date:d},m))openL=was;};}
+const aud=h=>data.team?h.replace(/לתלמידים/g,'למורים').replace(/התלמידים/g,'המורים').replace(/לכל תלמיד,/g,'לכל מורה,'):h; // הניסוח בקלאסרום המורים
 const DECK={'סגורה':['התלמידים עוד לא רואים','<button class="btn small" data-ds="פתוחה" data-id="@">פתיחה לתלמידים</button>'],'פתוחה':['פתוחה לעריכה','<button class="btn small" data-ds="נעולה" data-id="@">נעילה</button><button class="btn secondary small" data-ds="סגורה" data-id="@">הסתרה</button>'],'נעולה':['נעולה, לצפייה בלבד','<button class="btn secondary small" data-ds="פתוחה" data-id="@">פתיחה לעריכה</button>']};
-function deckBox(l){return '<div class="inner"><b class="ch">מצגות שיתופיות</b>'+decksOf(l.date).map(k=>{const s=DECK[k.state]||DECK['סגורה'];return '<div class="deck"><div><a href="'+esc(safe(k.link))+'" target="_blank" rel="noopener">'+esc(k.title)+'</a><div class="date">'+s[0]+'</div></div><div class="inline">'+s[1].split('@').join(esc(k.id))+'<button class="btn secondary small" data-dx="'+esc(k.id)+'">מחיקה</button></div></div>';}).join('')
- +'<details class="mk"><summary>יצירת מצגת שיתופית</summary><form id="ndk">'+field('dt','שם המצגת','text','maxlength="120"')+'<div class="field"><label for="dk">מה יהיה בה</label><select id="dk"><option value="student">שקף לכל תלמיד, עם השם שלו</option><option value="group">שקף לכל קבוצה</option><option value="blank">שקף פתיחה בלבד</option></select></div><div class="field" id="dgw" hidden><label for="dg">כמה קבוצות</label><select id="dg">'+[2,3,4,5,6,7,8,9,10,11,12].map(n=>'<option'+(n===4?' selected':'')+'>'+n+'</option>').join('')+'</select></div><label class="chk"><input type="checkbox" id="do"> לפתוח לתלמידים מיד</label><button class="btn" type="submit">יצירה</button><div class="save-msg" role="status"></div></form></details></div>';}
+function deckBox(l){return '<div class="inner"><b class="ch">מצגות שיתופיות</b>'+decksOf(l.date).map(k=>{const s=DECK[k.state]||DECK['סגורה'];return '<div class="deck"><div><a href="'+esc(safe(k.link))+'" target="_blank" rel="noopener">'+esc(k.title)+'</a><div class="date">'+aud(s[0])+'</div></div><div class="inline">'+aud(s[1]).split('@').join(esc(k.id))+'<button class="btn secondary small" data-dx="'+esc(k.id)+'">מחיקה</button></div></div>';}).join('')
+ +aud('<details class="mk"><summary>יצירת מצגת שיתופית</summary><form id="ndk">'+field('dt','שם המצגת','text','maxlength="120"')+'<div class="field"><label for="dk">מה יהיה בה</label><select id="dk"><option value="student">שקף לכל תלמיד, עם השם שלו</option><option value="group">שקף לכל קבוצה</option><option value="blank">שקף פתיחה בלבד</option></select></div><div class="field" id="dtw"><label for="dp">איזה דף</label><select id="dp"><option value="open">דף פתוח</option><option value="before">לפני ואחרי: מה ידעתי ומה למדתי</option><option value="exit">כרטיס יציאה: למדתי, שאלה, אנסה</option><option value="meet">היכרות</option><option value="idea">תכנון יוזמה</option><option value="board">לוח רעיונות: כולם יחד, פתק לכל אחד</option></select></div><div class="field" id="dgw" hidden><label for="dg">כמה קבוצות</label><select id="dg">'+[2,3,4,5,6,7,8,9,10,11,12].map(n=>'<option'+(n===4?' selected':'')+'>'+n+'</option>').join('')+'</select></div><label class="chk"><input type="checkbox" id="do"> לפתוח לתלמידים מיד</label><button class="btn" type="submit">יצירה</button><div class="save-msg" role="status"></div></form></details></div>');}
 function editor(l,m){const fut=l.date>data.today;return '<div class="leditor"><label for="lt">נושא השיעור</label><div class="inline"><input id="lt" type="text" maxlength="200" placeholder="מה לומדים היום?" value="'+esc(l.topic)+'"><button class="btn small" data-topic>שמירה</button></div>'
- +matHtml(m)+(fut?'<label class="chk"><input type="checkbox" id="early"'+(l.early?' checked':'')+'> לפתוח לתלמידים כבר עכשיו <span>(אחרת ייפתח ביום השיעור)</span></label>':'')
+ +matHtml(m)+(fut?'<label class="chk"><input type="checkbox" id="early"'+(l.early?' checked':'')+'> '+aud('לפתוח לתלמידים כבר עכשיו')+' <span>(אחרת ייפתח ביום השיעור)</span></label>':'')
  +deckBox(l)
  +upload('הוספת חומר לשיעור','הוספה',1).replace('class="card"','class="inner"')
  +'<div class="inline"><button class="btn secondary small" data-cancel>'+(l.cancelled?'להחזיר את השיעור':'השיעור לא '+(fut||l.date===data.today?'יתקיים':'התקיים'))+'</button>'+(l.added&&!m.length?'<button class="btn secondary small" data-dell>מחיקת השיעור שהוספתי</button>':'')+'</div><span class="save-msg lmsg" role="status"></span></div>';}
 function pane(){
- const p=$('#pane'),staff=who.role!=='student',c=course;if(!p)return;
+ const p=$('#pane'),staff=data.role!=='student',c=course;if(!p)return;
  if(tab==='content'){
   staff?staffLessons(p):studentLessons(p);
  }else if(tab==='subs'){
@@ -208,11 +213,12 @@ async function openAdmin(){const n=busy('ניהול הקלאסרום','','טוע
 function admin(){
  const C=adm.courses,T=adm.teachers;let body;learnSlots(C);
  const row=c=>{const i=C.indexOf(c);return '<div class="arow'+(c.hidden?' off':'')+'"><div class="amain"><div class="name">'+esc(c.course)+'</div><div class="date">'+esc(info(c))+' · '+(c.subs===1?'הגשה אחת':c.subs+' הגשות')+'</div></div><div class="afield"><label for="p'+i+'">ססמת קורס</label><input id="p'+i+'" data-pw="'+i+'" type="text" autocomplete="off" placeholder="לא נקבעה" value="'+esc(c.pw)+'"></div><div class="inline"><button class="btn small" data-open="'+i+'">כניסה</button><button class="btn secondary small" data-hide="'+i+'">'+(c.hidden?'הצגה':'הסתרה')+'</button></div><span class="save-msg" role="status"></span></div>';};
- if(adminTab==='courses')body=trackTabs(C)+bySlot(C,l=>'<div class="card alist">'+l.map(row).join('')+'</div>');
+ teamC=adm.team;
+ if(adminTab==='courses')body=teamCard()+trackTabs(C)+bySlot(C,l=>'<div class="card alist">'+l.map(row).join('')+'</div>');
  else if(adminTab==='dates')body='<form class="card" id="addd"><label for="ad">הוספת תאריך שיעור לכל הקורסים</label><div class="inline"><input id="ad" type="date"><button class="btn small" type="submit">הוספה</button><span class="save-msg" role="status"></span></div></form><div class="card alist">'+adm.dates.filter(d=>d>=adm.today).map(d=>'<div class="arow"><div class="amain"><div class="name">'+esc(dateHe(d))+' '+d.slice(0,4)+'</div></div><button class="btn secondary small" data-dd="'+d+'">מחיקה</button><span class="save-msg" role="status"></span></div>').join('')+'</div>';
  else body='<div class="card alist">'+T.map((t,i)=>'<div class="arow"><div class="amain"><div class="name">'+esc(t.name)+'</div><div class="date">'+(t.courses===1?'קורס אחד':t.courses?t.courses+' קורסים':'אין קורסים פעילים')+'</div></div><div class="afield wide2"><label for="e'+i+'">אימייל</label><input id="e'+i+'" data-em="'+i+'" type="email" dir="ltr" placeholder="חסר" value="'+esc(t.email)+'"></div><div class="afield"><label>קוד אישי</label><b class="code">'+esc(t.code)+'</b></div><button class="btn secondary small" data-new="'+i+'">קוד חדש</button><span class="save-msg" role="status"></span></div>').join('')+'</div>';
  show(header('ניהול הקלאסרום',C.filter(c=>!c.hidden).length+' קורסים מוצגים · '+T.length+' מורים')+'<div class="wrap wide">'+tabs([['courses','קורסים וססמאות'],['teachers','מורים וקודים'],['dates','לוח שיעורים']],adminTab)+body+'</div>');
- wire();wireTracks(admin);wireSlots(admin);
+ wire();wireTeam();wireTracks(admin);wireSlots(admin);
  const msg=el=>el.closest('.arow').querySelector('.save-msg'),keep=()=>{const y=scrollY;admin();scrollTo(0,y);};
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{adminTab=b.dataset.t;admin();});
  if($('#addd'))$('#addd').onsubmit=e=>{e.preventDefault();const d=$('#ad').value,m=e.target.querySelector('.save-msg');if(!d)return say(m,0,'צריך לבחור תאריך');press(e.target.querySelector('button'),'שומר…',async()=>{const r=await api('adddate',{date:d});if(r.ok){adm.dates=r.dates;keep();}else kicked(r)||say(m,0,r.error);});};
@@ -228,7 +234,7 @@ function admin(){
  if(m){try{const k=JSON.parse(decodeURIComponent(m[1])),pw=decodeURIComponent(m[2]);history.replaceState(null,'',location.pathname);busy(HOME,'','פותח את הקורס…');const r=await loadList();if(r.ok){course=list.find(c=>sameC(c,{course:k[0],track:k[1],slot:k[2]}));if(course)return studentLogin(pw);}}catch(e){}return gateway();}
  const s=store.get();if(!s||!s.who)return gateway();
  who=s.who;
- if(who.role==='teacher'){const n=busy(HOME,'','טוען…'),r=await api('teacher');if(n!==turn)return;if(!r.ok)return kicked(r)||fail(r.error,()=>location.reload());mine=r.courses;}
+ if(who.role==='teacher'){const n=busy(HOME,'','טוען…'),r=await api('teacher');if(n!==turn)return;if(!r.ok)return kicked(r)||fail(r.error,()=>location.reload());mine=r.courses;teamC=r.team;}
  if(s.course){course=s.course;return openCourse();}
  who.role==='admin'?openAdmin():who.role==='teacher'?grid():gateway();
 })();
