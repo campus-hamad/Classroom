@@ -268,3 +268,7 @@ summary:focus-visible,.lbtn:focus-visible{outline:3px solid #FFC23D;outline-offs
 .again{float:left;margin-top:-4px}
 .deck{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #D5E2F7}.deck a{font-weight:700;color:#0A5FC4}
 .mk summary{font-weight:700;color:#0A5FC4;cursor:pointer;padding:10px 0}[hidden]{display:none!important}
+
+/* קלאסרום המורים */
+button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-family:inherit;text-align:right;cursor:pointer;background:#FFF1CC;border:2px solid #FFB81C!important;box-shadow:0 0 22px rgba(255,184,28,.4)!important;margin:8px 0 26px;padding:20px 24px}
+.teamcard b{display:block;color:#001670;font-size:20px}.teamcard .date{color:#4A5578}
