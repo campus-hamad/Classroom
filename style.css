@@ -319,3 +319,9 @@ button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-bet
 .people{list-style-position:inside;margin:0;padding:0}
 .people li{padding:12px 4px;border-top:1px solid #E3E8F2}.people li:first-child{border-top:0}
 .people .date{margin-inline:10px;color:#5A678A}
+.people.subs{list-style:none}.people.subs .content-item{margin:8px 0 0}
+.people .content-item .date{margin-inline:0}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.people .dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #9AA6C2;margin-inline:6px;vertical-align:-1px}
+.people .on .dot{background:#1FA463;border-color:#1FA463}
+.seen{font-size:14px;color:#5A678A;margin-inline-end:10px}.on .seen{color:#14764A;font-weight:600}
