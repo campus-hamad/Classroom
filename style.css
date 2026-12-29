@@ -316,3 +316,6 @@ button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-bet
 .out:hover{opacity:1}.out:focus-visible{outline:3px solid #FFC23D;border-radius:8px}
 .stay{display:flex;align-items:center;gap:10px;margin-top:18px}
 @media(max-width:800px){.stay{justify-content:center}}
+.people{list-style-position:inside;margin:0;padding:0}
+.people li{padding:12px 4px;border-top:1px solid #E3E8F2}.people li:first-child{border-top:0}
+.people .date{margin-inline:10px;color:#5A678A}
