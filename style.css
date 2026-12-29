@@ -236,7 +236,7 @@ button.course-card{font-family:inherit;width:100%}
 .arow.off .amain{opacity:.5}
 .afield{width:130px}.afield.wide2{width:240px}.afield input{padding:8px 12px}.code{font-size:18px;color:#001670}
 @media(max-width:800px){.entries{justify-content:center}.arow{flex-wrap:wrap}.amain{flex:1 1 100%}.afield{flex:1 1 130px}.afield.wide2{flex:1 1 100%}}
-.wrench{position:fixed;bottom:16px;left:16px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:#fff;opacity:.45;cursor:pointer}
+.wrench{position:fixed;bottom:16px;left:16px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:#fff;opacity:.75;cursor:pointer}
 .wrench:hover,.wrench:focus-visible{opacity:1}
 .wrench:focus-visible{outline:3px solid #FFC23D}
 .tracks{max-width:420px;margin:0 auto 14px}.slots{max-width:680px;margin:0 auto 30px;gap:8px}.slots button{min-width:0;padding:10px 8px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid #7FDFFF;box-shadow:none;font-weight:700}.slots button.active{background:#fff;color:#001670;border-color:#fff;box-shadow:none}.slots button span{font-weight:400;white-space:nowrap}@media(max-width:700px){.slots{display:grid;grid-template-columns:1fr 1fr}}.tracks button{font-size:18px;font-weight:700}
@@ -309,3 +309,10 @@ button.teamcard{width:100%;display:flex;flex-wrap:wrap;justify-content:space-bet
 .cover s,.work s{display:none}.tech s{display:block;position:absolute;left:3.9cqw;width:7.4cqw;height:1.7cqw;background:radial-gradient(circle at 12% 50%,var(--n) .8cqw,transparent .85cqw),radial-gradient(circle at 50% 50%,var(--n) .8cqw,transparent .85cqw),radial-gradient(circle at 88% 50%,var(--w,var(--n)) .8cqw,transparent .85cqw)}
 .cover.tech{padding-top:10cqw}.cover.tech s{top:3.3cqw}.cover.tech::before{content:"";position:absolute;top:7.8cqw;left:0;right:0;border-top:1px solid var(--n)}.cover.tech::after{content:"</>";direction:ltr;position:absolute;top:1.8cqw;right:5cqw;color:var(--n);font-weight:700;font-size:3cqw}
 .work.tech s{top:3.7cqw}
+
+/* חזרה גדול, התנתקות קטן */
+.nav{display:flex;flex-direction:column;align-items:center;gap:4px;margin-inline-start:auto;flex:none}
+.out{background:none;border:0;color:#fff;font:inherit;font-size:13px;opacity:.85;cursor:pointer;padding:6px 8px;text-decoration:underline;text-underline-offset:3px}
+.out:hover{opacity:1}.out:focus-visible{outline:3px solid #FFC23D;border-radius:8px}
+.stay{display:flex;align-items:center;gap:10px;margin-top:18px}
+@media(max-width:800px){.stay{justify-content:center}}
