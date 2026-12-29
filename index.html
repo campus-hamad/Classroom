@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קלאסרום קמפוס חמ"ד</title><link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16"></head><body><div id="app"></div><script>
+<link rel="stylesheet" href="style.css?v=18"></head><body><div id="app"></div><script>
 const CL_TOPIC_ICONS = {
 thinking: '<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M24 5 C15 5 9 12 9 20 C9 26 13 29 16 34 H32 C35 29 39 26 39 20 C39 12 33 5 24 5 Z" fill="#FFCF4D" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 38 H31 M20 43 H28" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 34 V23 M19 18 L24 23 L29 18" fill="none" stroke="#7A3BE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 science: '<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M19 6 V19 L8 38 C7 41 8 43 11 43 H37 C40 43 41 41 40 38 L29 19 V6 Z" fill="#ffffff" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 30 H34 L39 39 C39 41 38 42 36 42 H12 C10 42 9 41 9 39 Z" fill="#2FAE6B"/><path d="M19 6 V19 L8 38 C7 41 8 43 11 43 H37 C40 43 41 41 40 38 L29 19 V6" fill="none" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 6 H32" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="36" r="2.2" fill="#ffffff"/><circle cx="28" cy="34" r="1.8" fill="#FFCF4D"/></svg>',
@@ -137,6 +137,7 @@ async function quiet(){
  if(!r.ok){kicked(r);return;}
  if(JSON.stringify(r)===JSON.stringify(d)||busyTyping())return;
  const y=scrollY,o=openL;setData(r);coursePage();openL=o;pane();scrollTo(0,y);}
+setInterval(()=>{if(who&&course&&data&&data.role!=='student'&&tab==='people'&&$('#again')&&!document.hidden)quiet();},45000); // מי נכנס, מתעדכן לבד
 async function refresh(){const c=course,n=turn,r=await api('open',keyOf(c));if(n!==turn)return;if(r.ok){setData(r);pane();}else kicked(r);}
 function coursePage(){
  const staff=data.role!=='student',c=course;
@@ -239,9 +240,13 @@ function pane(){
   staff?staffLessons(p):studentLessons(p);
  }else if(tab==='people'&&staff){
   const S=data.students;
-  p.innerHTML='<div class="card"><b class="ch">'+(data.team?'המורים':'התלמידים בקורס')+'</b>'+(S.length?'<ol class="people">'+S.map(s=>{const k=data.subs.filter(x=>x.student===s.name).length,m=[s.school,s.grade&&'כיתה '+String(s.grade).replace(/^כיתה\s*/,'')].filter(Boolean).join(' · ');return '<li><b>'+esc(s.name)+'</b><span class="date">'+esc(m)+'</span>'+(k?'<span class="badge good">'+(k===1?'הגשה אחת':k+' הגשות')+'</span>':'')+'</li>';}).join('')+'</ol>':'<div class="muted">אין תלמידים רשומים לקורס הזה בקובץ הנוכחות</div>')+'</div>';
+  p.innerHTML='<div class="card"><div class="phead"><b class="ch">'+(S.length&&S[0].seen!==undefined?'היום נכנסו לקלאסרום '+S.filter(s=>s.seen).length+' מתוך '+S.length:data.team?'המורים':'התלמידים בקורס')+'</b><button class="btn secondary small" id="again">רענון</button></div>'+(S.length?'<ol class="people">'+S.map(s=>{const k=data.subs.filter(x=>x.student===s.name).length,m=[s.school,s.grade&&'כיתה '+String(s.grade).replace(/^כיתה\s*/,'')].filter(Boolean).join(' · ');return '<li'+(s.seen?' class="on"':'')+'>'+(s.seen===undefined?'':'<i class="dot" aria-hidden="true"></i>')+'<b>'+esc(s.name)+'</b><span class="date">'+esc(m)+'</span>'+(s.seen===undefined?'':'<span class="seen">'+(s.seen?'כניסה ב-'+esc(s.seen):'עוד אין כניסה היום')+'</span>')+(k?'<span class="badge good">'+(k===1?'הגשה אחת':k+' הגשות')+'</span>':'')+'</li>';}).join('')+'</ol>':'<div class="muted">אין תלמידים רשומים לקורס הזה בקובץ הנוכחות</div>')+'</div>';
+  $('#again').onclick=e=>press(e.target,'בודק…',refresh);
  }else if(tab==='subs'){
-  p.innerHTML=(staff?'':upload('הגשת עבודה חדשה','הגשה'))+'<div class="card"><b class="ch">'+(staff?'עבודות שהוגשו':'העבודות שהגשתי')+'</b>'+(data.subs.length?data.subs.map(s=>item((staff?s.student+': ':'')+s.title,s.date,s.link)).join(''):'<div class="muted">עדיין אין הגשות</div>')+'</div>';
+  if(staff){ // כל התלמידים, גם מי שעוד לא הגיש
+   const N=data.students.map(s=>s.name),all=N.concat([...new Set(data.subs.map(s=>s.student))].filter(x=>!N.includes(x))),of=x=>data.subs.filter(s=>s.student===x),yes=all.filter(x=>of(x).length),no=all.filter(x=>!of(x).length);
+   p.innerHTML='<div class="card"><b class="ch">'+(all.length?'הגישו '+yes.length+' מתוך '+all.length:'הגשות')+'</b>'+(all.length?'<ul class="people subs">'+yes.map(x=>'<li><b>'+esc(x)+'</b>'+of(x).map(s=>item(s.title,s.date,s.link)).join('')+'</li>').join('')+no.map(x=>'<li><b>'+esc(x)+'</b><span class="date">עוד אין הגשה</span></li>').join('')+'</ul>':'<div class="muted">אין תלמידים רשומים לקורס הזה בקובץ הנוכחות</div>')+'</div>';
+  }else p.innerHTML=upload('הגשת עבודה חדשה','הגשה')+'<div class="card"><b class="ch">העבודות שהגשתי</b>'+(data.subs.length?data.subs.map(s=>item(s.title,s.date,s.link)).join(''):'<div class="muted">עדיין אין הגשות</div>')+'</div>';
   if(!staff)onUpload('submit','העבודה הוגשה');
  }else if(staff){
   const m={};data.marks.forEach(x=>m[x.student]=x);
