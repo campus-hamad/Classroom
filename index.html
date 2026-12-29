@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קלאסרום קמפוס חמ"ד</title><link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14"></head><body><div id="app"></div><script>
 const CL_TOPIC_ICONS = {
 thinking: '<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M24 5 C15 5 9 12 9 20 C9 26 13 29 16 34 H32 C35 29 39 26 39 20 C39 12 33 5 24 5 Z" fill="#FFCF4D" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 38 H31 M20 43 H28" stroke="#001670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 34 V23 M19 18 L24 23 L29 18" fill="none" stroke="#7A3BE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -50,7 +50,10 @@ async function api(action,body){
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({site:SITE,action:action},who?who.cred:{},body))});return await r.json();}
  catch(e){return {ok:false,error:NET};}}
 let listP=null;
-function loadList(){if(!listP)listP=fetch(API+'?action=courses&site='+SITE).then(r=>r.json()).catch(()=>({ok:false,error:NET})).then(r=>{if(r.ok){list=r.courses;learnSlots(list);}else listP=null;return r;});return listP;}
+// רשימת הקורסים מהביקור הקודם מוצגת מיד, ומתעדכנת ברקע
+const LK='cl_list_'+SITE;try{const x=JSON.parse(localStorage.getItem(LK));if(Array.isArray(x)&&x.length){list=x;}}catch(e){}
+function gotList(l){const was=JSON.stringify(list);list=l;learnSlots(l);try{localStorage.setItem(LK,JSON.stringify(l));}catch(e){}if(was!=='null'&&was!==JSON.stringify(l)&&!who&&document.querySelector('[data-tr]')&&document.querySelector('.course-card'))grid();}
+function loadList(){if(!listP)listP=fetch(API+'?action=courses&site='+SITE).then(r=>r.json()).catch(()=>({ok:false,error:NET})).then(r=>{if(r.ok)gotList(r.courses);else listP=null;return r;});return listP;}
 /* ===== תצוגה ===== */
 function show(html){turn++;app.innerHTML=html;window.scrollTo(0,0);return turn;}
 function header(title,sub,back){return '<header class="top">'+(back?'<button class="back-link linkbtn" data-back>→ '+esc(back)+'</button>':'')+'<div class="headrow"><img class="logo" src="logo.png" alt=""><div class="htext"><h1>'+esc(title)+'</h1><div class="sub">'+esc(sub)+'</div></div><button class="btn secondary small" data-out>'+(who?'יציאה':'לשער')+'</button></div></header>';}
@@ -74,6 +77,7 @@ const TINTS=['#CFE4FF','#FFE7A8','#E2D3FF','#BDEEF8','#FFD3B5'];
 let track='בנות',slotF='';
 // שעה שאינה אחת משלוש הרצועות עדיין תופיע, תחת כותרת משלה
 const learnSlots=l=>l.forEach(c=>{if(!SLOTS.some(s=>s[0]===c.slot))SLOTS.push([c.slot,'רצועה נוספת']);});
+if(list)learnSlots(list);
 const trackTabs=list=>'<div class="tabs tracks" role="group" aria-label="בנות או בנים">'+['בנות','בנים'].map(t=>'<button data-tr="'+t+'" aria-pressed="'+(t===track)+'" class="'+(t===track?'active':'')+'">'+t+'</button>').join('')+'</div>'+slotTabs(list);
 function slotTabs(list){const has=SLOTS.filter(s=>list.some(c=>c.track===track&&c.slot===s[0]));if(!has.some(s=>s[0]===slotF))slotF='';return '<div class="tabs slots" role="group" aria-label="רצועה">'+[['','כל הרצועות']].concat(has).map(s=>'<button data-sl="'+s[0]+'" aria-pressed="'+(s[0]===slotF)+'" class="'+(s[0]===slotF?'active':'')+'">'+s[1]+(s[0]?' <span>'+s[0]+'</span>':'')+'</button>').join('')+'</div>';}
 const wireTracks=fn=>document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{track=b.dataset.tr;fn();});
